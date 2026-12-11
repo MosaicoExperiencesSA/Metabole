@@ -121,7 +121,7 @@ footer{padding:30px 0;color:var(--mut);font-size:13px;border-top:1px solid var(-
   <a href="/blog/" data-i18n="f_blog">Blog</a>
   <a href="Metabole_Privacy.html" data-i18n="f_privacy">Privacy</a>
   <a href="Metabole_Cookie.html" data-i18n="f_cookie">Cookie</a>
-  <a href="https://www.facebook.com/profile.php?id=100063812509124" target="_blank" rel="noopener" style="text-decoration:none" aria-label="MetaboleAI su Facebook" title="Facebook"><i class="ti ti-brand-facebook" style="font-size:20px;vertical-align:middle"></i></a><a href="https://www.instagram.com/metabole_ai/" target="_blank" rel="noopener" style="text-decoration:none" aria-label="MetaboleAI su Instagram" title="Instagram"><i class="ti ti-brand-instagram" style="font-size:20px;vertical-align:middle"></i></a><span class="sp" data-i18n="f_copy">© 2026 MetaboleAI · Mosaico Experiences SA · Lugano (CH)</span>
+  <a href="#" data-preferenze-cookie>Preferenze cookie</a><a href="https://www.facebook.com/profile.php?id=100063812509124" target="_blank" rel="noopener" style="text-decoration:none" aria-label="MetaboleAI su Facebook" title="Facebook"><i class="ti ti-brand-facebook" style="font-size:20px;vertical-align:middle"></i></a><a href="https://www.instagram.com/metabole_ai/" target="_blank" rel="noopener" style="text-decoration:none" aria-label="MetaboleAI su Instagram" title="Instagram"><i class="ti ti-brand-instagram" style="font-size:20px;vertical-align:middle"></i></a><span class="sp" data-i18n="f_copy">© 2026 MetaboleAI · Mosaico Experiences SA · Lugano (CH)</span>
 </div></footer>
 <script>
 var I18N={
@@ -163,4 +163,5 @@ f.addEventListener('submit',function(e){e.preventDefault();
   fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){if(r&&r.ok)success();else fail();}).catch(fail);
 });
 </script>
+<script src="/metabole.js" defer></script>
 </body></html>

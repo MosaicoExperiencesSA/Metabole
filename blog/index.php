@@ -89,6 +89,13 @@ section{padding:24px 0}
 .cta{margin-top:34px;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:20px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .cta p{flex:1;min-width:220px;color:var(--mut);font-size:15px}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#fff;border-radius:100px;padding:11px 20px;font-weight:600;font-size:14.5px}
+.nl{margin-top:26px;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:20px 22px}
+.nl h2{font-family:var(--serif);font-size:20px;margin-bottom:4px}.nl>p{color:var(--mut);font-size:14px;margin-bottom:12px}
+.nl form{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nl input[type=email]{flex:1;min-width:220px;border:1.5px solid var(--bd);border-radius:100px;padding:11px 16px;font:inherit;font-size:14.5px}
+.nl label{flex-basis:100%;font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:flex-start}.nl label a{text-decoration:underline}
+.nl button{border:0;background:var(--teal);color:#fff;border-radius:100px;padding:11px 20px;font:inherit;font-weight:600;font-size:14.5px;cursor:pointer}
+.nl [data-esito]{flex-basis:100%;font-size:13.5px;color:var(--deep);min-height:1em}
 .vuoto{text-align:center;padding:50px 20px;background:var(--card);border:1px solid var(--bd);border-radius:22px;color:var(--mut)}
 .vuoto i{font-size:34px;color:var(--teal)}
 footer{padding:30px 0;color:var(--mut);font-size:13px;border-top:1px solid var(--bd);margin-top:40px}
@@ -111,11 +118,24 @@ footer{padding:30px 0;color:var(--mut);font-size:13px;border-top:1px solid var(-
   <a href="/Metabole_Lavora.html">Lavora con noi</a>
   <a href="/Metabole_Privacy.html">Privacy</a>
   <a href="/Metabole_Cookie.html">Cookie</a>
+  <a href="#" data-preferenze-cookie>Preferenze cookie</a>
   <a href="<?= h(FB) ?>" target="_blank" rel="noopener" style="text-decoration:none" aria-label="MetaboleAI su Facebook" title="Facebook"><i class="ti ti-brand-facebook" style="font-size:20px;vertical-align:middle"></i></a><a href="<?= h(IG) ?>" target="_blank" rel="noopener" style="text-decoration:none" aria-label="MetaboleAI su Instagram" title="Instagram"><i class="ti ti-brand-instagram" style="font-size:20px;vertical-align:middle"></i></a>
   <span class="sp">© <?= date('Y') ?> MetaboleAI · Mosaico Experiences SA · Lugano (CH)</span>
 </div></footer>
+<script src="/metabole.js" defer></script>
 </body></html>
 <?php
+}
+
+function sp_newsletter(): string
+{
+    return '<section class="nl" aria-label="Newsletter"><h2>La newsletter di MetaboleAI</h2><p>Un consiglio pratico ogni tanto, niente spam. Ti puoi cancellare con un clic.</p>'
+        . '<form data-metabole-newsletter novalidate>'
+        . '<input name="email" type="email" required autocomplete="email" aria-label="Email" data-mb-t="nl_email" placeholder="La tua email">'
+        . '<button type="submit" data-mb-t="nl_bottone">Iscriviti</button>'
+        . '<label><input name="consenso" type="checkbox" required> <span data-mb-t="nl_consenso">Accetto di ricevere la newsletter di MetaboleAI.</span> <a href="/Metabole_Privacy.html">Privacy</a></label>'
+        . '<input name="sito_web" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">'
+        . '<p data-esito role="status"></p></form></section>';
 }
 
 function sp_meta_articolo(array $a): string
@@ -187,7 +207,9 @@ function sp_elenco(): void
   </a>
 <?php endforeach; ?>
 </div></div></section>
-<?php endif; endif;
+<?php endif; endif; ?>
+<section><div class="wrap"><?= sp_newsletter() ?></div></section>
+<?php
     $corpo = (string) ob_get_clean();
     $vuoto = !$articoli && !isset($primo);
     sp_pagina([
@@ -246,6 +268,7 @@ function sp_mostra_articolo(string $slug): void
         . (($img = sp_copertina($a, $a['titolo'])) ? '<div class="cover">' . $img . '</div>' . $credito : '')
         . '<div class="prose">' . sp_testo($a['testo']) . '</div>'
         . '<div class="cta"><p>Un percorso su misura, con una coach vera e il nutrizionista al tuo fianco. I primi 8 giorni sono gratuiti.</p><a class="btn" href="/">Scopri MetaboleAI <i class="ti ti-arrow-right"></i></a></div>'
+        . sp_newsletter()
         . '</article></div></section>';
     $articolo = [
         '@context' => 'https://schema.org', '@type' => 'Article',

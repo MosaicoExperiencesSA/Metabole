@@ -279,7 +279,8 @@ html[dir=rtl] .nav .links{margin-left:0;margin-right:auto}
 html[dir=rtl] .stats-note,html[dir=rtl] .orbit-cap{text-align:center}
 @media(max-width:880px){.hero-grid,.lead-person,.day,.lead-band{grid-template-columns:1fr}.stats,.concept,.tst{grid-template-columns:1fr 1fr}.cult .grid{grid-template-columns:1fr 1fr}.coaches{grid-template-columns:repeat(3,1fr)}.nav .links{display:none}.hero h1{font-size:42px}h2{font-size:30px}}
 @media(max-width:520px){.stats,.concept,.tst,.cult .grid{grid-template-columns:1fr}.coaches{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:34px}}
-</style></head>
+</style><style>.nl-home{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}.nl-home input[type=email]{flex:1;min-width:220px;border:1.5px solid var(--bd);border-radius:100px;padding:12px 16px;font:inherit;font-size:14.5px;background:#fff}.nl-home .btn{border:0;cursor:pointer}.nl-home label{flex-basis:100%;font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:flex-start}.nl-home label a{text-decoration:underline}.nl-home [data-esito]{flex-basis:100%;font-size:13.5px;color:var(--deep);min-height:1em;margin:0}</style>
+</head>
 <body data-i18n-endpoint="" data-stats-endpoint="https://metabole-backend.onrender.com/api/v1/public/stats" data-paths-endpoint="https://metabole-backend.onrender.com/api/v1/public/paths" data-testimonials-endpoint="https://metabole-backend.onrender.com/api/v1/public/testimonials">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gaiaMascot" viewBox="0 0 240 250">
@@ -528,6 +529,7 @@ html[dir=rtl] .stats-note,html[dir=rtl] .orbit-cap{text-align:center}
       <span class="btn g" style="margin-top:16px" data-i18n="blog_all">Vai al blog</span>
     </div>
   </a>
+  <form class="nl-home" data-metabole-newsletter novalidate><input name="email" type="email" required autocomplete="email" aria-label="Email" data-mb-t="nl_email" placeholder="La tua email"><button type="submit" class="btn p" data-mb-t="nl_bottone">Iscriviti</button><label><input name="consenso" type="checkbox" required> <span data-mb-t="nl_consenso">Accetto di ricevere la newsletter di MetaboleAI.</span> <a href="/Metabole_Privacy.html">Privacy</a></label><input name="sito_web" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true"><p data-esito role="status"></p></form>
 </div></section>
 
 <section id="work"><div class="wrap">
@@ -567,12 +569,9 @@ html[dir=rtl] .stats-note,html[dir=rtl] .orbit-cap{text-align:center}
   <a href="Metabole_Privacy.html" data-i18n="foot_privacy">Informativa privacy</a>
   <a href="Metabole_Termini.html" data-i18n="foot_terms">Termini</a>
   <a href="Metabole_Cookie.html" data-i18n="foot_cookie">Cookie</a>
-  <a href="https://www.facebook.com/profile.php?id=100063812509124" target="_blank" rel="noopener" style="text-decoration:none" aria-label="MetaboleAI su Facebook" title="Facebook"><i class="ti ti-brand-facebook" style="font-size:20px;vertical-align:middle"></i></a><a href="https://www.instagram.com/metabole_ai/" target="_blank" rel="noopener" style="text-decoration:none" aria-label="MetaboleAI su Instagram" title="Instagram"><i class="ti ti-brand-instagram" style="font-size:20px;vertical-align:middle"></i></a><span class="sp" data-i18n="foot_copy">© 2026 MetaboleAI · Mosaico Experiences SA · Lugano (CH)</span>
+  <a href="#" data-preferenze-cookie>Preferenze cookie</a><a href="https://www.facebook.com/profile.php?id=100063812509124" target="_blank" rel="noopener" style="text-decoration:none" aria-label="MetaboleAI su Facebook" title="Facebook"><i class="ti ti-brand-facebook" style="font-size:20px;vertical-align:middle"></i></a><a href="https://www.instagram.com/metabole_ai/" target="_blank" rel="noopener" style="text-decoration:none" aria-label="MetaboleAI su Instagram" title="Instagram"><i class="ti ti-brand-instagram" style="font-size:20px;vertical-align:middle"></i></a><span class="sp" data-i18n="foot_copy">© 2026 MetaboleAI · Mosaico Experiences SA · Lugano (CH)</span>
 </div></footer>
 
-<div class="cookie" id="cookieBar" style="display:none">
-  <p data-i18n-html="cookie_text">Utilizziamo cookie tecnici e, previo consenso, cookie di terze parti. Vedi la <a href="Metabole_Cookie.html">Cookie Policy</a>.</p>
-  <div class="b"><button class="rej" id="ckRej" data-i18n="cookie_reject">Rifiuta</button><button class="acc" id="ckAcc" data-i18n="cookie_accept">Accetta</button></div>
 </div>
 
 <script>
@@ -720,11 +719,7 @@ setLang(start);
 loadRemoteI18N(function(){setLang(document.documentElement.lang||start);});
 loadStats();loadPaths();loadTestimonials();syncMethods();startPathsCarousel();
 document.getElementById('lang').addEventListener('change',function(){setLang(this.value)});
-// cookie banner
-if(!ls('mb_cookie')){document.getElementById('cookieBar').style.display='flex';}
-function ck(v){lsset('mb_cookie',v);document.getElementById('cookieBar').style.display='none';}
-document.getElementById('ckAcc').addEventListener('click',function(){ck('accept')});
-document.getElementById('ckRej').addEventListener('click',function(){ck('reject')});
+// banner dei cookie e SteadyPost: /metabole.js
 // lead form
 var f=document.getElementById('leadForm');
 f.addEventListener('submit',function(e){e.preventDefault();
@@ -785,4 +780,5 @@ if(k){k.removeAttribute('data-i18n');if(a.tema){k.textContent=a.tema}else{k.text
 if(img){if(a.copertina){img.onerror=null;img.src=a.copertina;img.alt=a.titolo}else{img.parentNode.style.display='none';box.style.gridTemplateColumns='1fr'}}
 }).catch(function(){})})();
 </script>
+<script src="/metabole.js" defer></script>
 </body></html>

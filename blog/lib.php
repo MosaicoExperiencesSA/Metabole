@@ -16,8 +16,9 @@ function sp_cartella_cache(): string { return getenv('SP_CACHE_PROVA') ?: __DIR_
 function sp_log(string $msg): void { error_log('[blog steadypost] ' . $msg); }
 
 /* Una chiamata alla funzione di SteadyPost. null = non ha risposto o ha risposto con un errore. */
-function sp_chiama(array $dati): ?array
+function sp_chiama(array $dati, ?string &$errore = null): ?array
 {
+    $errore = null;
     if (sp_spazio() === '') { sp_log('SP_SPAZIO vuoto in blog/config.php'); return null; }
     $url = sp_funzione() . '?s=' . rawurlencode(sp_spazio());
     $ch = curl_init($url);
@@ -43,6 +44,7 @@ function sp_chiama(array $dati): ?array
     if ($codice === 404) { return ['_assente' => true]; }
     if ($codice >= 400 || !is_array($json)) {
         $perche = is_array($json) && isset($json['errore']) ? $json['errore'] : substr((string) $corpo, 0, 200);
+        if (is_array($json) && isset($json['errore']) && is_string($json['errore'])) { $errore = $json['errore']; }
         sp_log("azione {$dati['azione']}: HTTP $codice — $perche");
         return null;
     }

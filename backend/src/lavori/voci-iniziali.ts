@@ -7748,4 +7748,18 @@ export const VOCI_INIZIALI: Voce[] = [
       + '«Dal blog» della home lo riprende. La «Verifica» di SteadyPost non passerà: controlla la riga sito.js, che non abbiamo messo.',
   },
 
+  {
+    chiave: 'google-fonts-senza-consenso',
+    fatta: false,
+    categoria: CODICE,
+    ordine: 5,
+    nata: '2026-12-11T13:00',
+    titolo: '🔤 Google Fonts si carica anche a chi rifiuta i cookie, ma la Cookie Policy dice che serve il consenso',
+    dettaglio:
+      'Visto l\'11/12 lavorando al banner: tutte le pagine di metabole.eu (e quelle del blog) caricano Fraunces e Inter da '
+      + 'fonts.googleapis.com a ogni visita, mentre la tabella della Cookie Policy mette Google Fonts fra i servizi che richiedono '
+      + 'il consenso. Le strade: servire i font dal nostro dominio (si scaricano una volta e si mettono su SiteGround, e Google '
+      + 'sparisce dalla Policy) oppure caricarli solo dopo il consenso. Consigliata la prima: niente consenso, niente terzi.',
+  },
+
 ];

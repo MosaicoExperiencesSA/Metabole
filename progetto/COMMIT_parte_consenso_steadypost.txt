@@ -1,0 +1,12 @@
+Sito: banner del consenso, statistiche SteadyPost e newsletter
+
+Nuovo metabole.js in tutte le pagine: banner Rifiuta / Scegli / Accetta con lo stesso stile, consenso nel cookie metabole_consenso (6 mesi), sito.js di SteadyPost caricato solo col consenso, link Preferenze cookie in fondo a ogni pagina, revoca che cancella sp-origine e ricarica. Tolto il vecchio banner della home: il suo consenso non nominava SteadyPost e non vale.
+
+Newsletter in home e nel blog: l iscrizione passa da blog/iscrivi.php (server verso SteadyPost), quindi funziona anche senza consenso alle statistiche; solo dal nostro dominio, campo trappola, 5 tentativi l ora per IP.
+
+Cookie Policy e Privacy: SteadyPost (statistiche, blog, newsletter) come responsabile del trattamento. Voce Lavori nuova: google-fonts-senza-consenso.
+
+Dopo la push: pubblicare su SiteGround metabole.js, blog/iscrivi.php, blog/lib.php, blog/index.php, la home e le pagine Lavora, Privacy, Cookie, Termini, Cancellazione account.
+
+File: metabole.js, blog/iscrivi.php, blog/lib.php, blog/index.php, Metabole_Sito_Presentazione.html, Metabole_Lavora.html, Metabole_Privacy.html, Metabole_Cookie.html, Metabole_Termini.html, Metabole_Cancellazione_Account.html, backend/src/lavori/voci-iniziali.ts, progetto/REGISTRO.md
+Niente migrazioni, niente variabili nuove, niente dipendenze.
