@@ -1,0 +1,10 @@
+Sito: link a Facebook e Instagram nel piè di pagina
+
+Le sei pagine pubblicate di metabole.eu (home, Blog, Lavora, Privacy, Cookie, Termini) hanno nel piè di pagina le icone della pagina Facebook MetaboleAi e del profilo Instagram @metabole_ai, aperte in una nuova scheda. Nella home il JSON-LD Organization porta i due profili in sameAs (era vuoto).
+
+Pagina Lavori: due voci nuove. instagram-collegamento-pagina (il collegamento pagina-Instagram va confermato da Antonio, che ha la password di @metabole_ai) e blog-sito-articoli-esterni (blog rimandato, articoli da un sistema esterno).
+
+Dopo la push: ripubblicare le sei pagine su SiteGround.
+
+File: Metabole_Sito_Presentazione.html, Metabole_Blog.html, Metabole_Lavora.html, Metabole_Privacy.html, Metabole_Cookie.html, Metabole_Termini.html, backend/src/lavori/voci-iniziali.ts, progetto/REGISTRO.md
+Niente migrazioni, niente variabili nuove, niente dipendenze.

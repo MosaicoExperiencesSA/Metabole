@@ -7707,4 +7707,37 @@ export const VOCI_INIZIALI: Voce[] = [
       + 'Da guardare nei DNS (SiteGround) e nella pagina Mittenti e domini di Brevo, che dice quale dei controlli manca.',
   },
 
+  {
+    chiave: 'instagram-collegamento-pagina',
+    fatta: false,
+    categoria: SIMONE,
+    ordine: 3,
+    nata: '2026-12-11T11:00',
+    titolo: '📸 Far confermare ad Antonio il collegamento fra la pagina Facebook MetaboleAi e Instagram @metabole_ai',
+    dettaglio:
+      'Verificato l\'11/12: la pagina Facebook MetaboleAi (portfolio «Sponsorizzate CH», 480 follower) ha @metabole_ai '
+      + 'come account Instagram collegato, ma Meta lo segna «This connection isn\'t complete». Finché non è confermato, '
+      + 'da Business Suite non si gestiscono post, messaggi, insight e inserzioni di Instagram. Da Business Suite sono '
+      + 'stati dati «Continua» e «Conferma il collegamento» (posta di Instagram lasciata accesa): manca solo l\'accesso '
+      + 'come @metabole_ai, e la password ce l\'ha solo Antonio. Lui: Business Suite → Impostazioni → Pagine → MetaboleAi '
+      + '→ Risorse collegate → «Review connection», entrando come metabole_ai. Si spunta quando l\'avviso arancione sparisce.\n\n'
+      + 'Nota: @metabole_ai non è fra gli account Instagram del portfolio (c\'è solo @goyourway.app), e il profilo è ancora '
+      + 'vuoto (0 post). Simone (11/12): il profilo ufficiale resta quello di Antonio.',
+  },
+
+  {
+    chiave: 'blog-sito-articoli-esterni',
+    fatta: false,
+    categoria: CODICE,
+    ordine: 5,
+    nata: '2026-12-11T11:00',
+    titolo: '📰 Attivare il blog di metabole.eu con gli articoli che arrivano da un sistema esterno',
+    dettaglio:
+      'Oggi Metabole_Blog.html ha 4 articoli dimostrativi scritti nell\'HTML; nel backend non c\'è nessuna tabella articoli. '
+      + 'Simone (11/12): versione base, gli articoli li gestisce un sistema esterno; «ci arriviamo dopo, al momento opportuno». '
+      + 'Da decidere quando si riapre: quale sistema, e se manda lui gli articoli a un nostro endpoint (tabella Article, '
+      + 'migrazione, pagina Blog nel backoffice con la sua chiave di permesso) o se il sito li legge dal suo feed/API '
+      + '(solo Metabole_Blog.html, niente backend). Riferimento: Metabole_Comunicazione_Blog_Agente.md.',
+  },
+
 ];
