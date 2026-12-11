@@ -8,3 +8,12 @@ Dopo la push: ripubblicare le sei pagine su SiteGround.
 
 File: Metabole_Sito_Presentazione.html, Metabole_Blog.html, Metabole_Lavora.html, Metabole_Privacy.html, Metabole_Cookie.html, Metabole_Termini.html, backend/src/lavori/voci-iniziali.ts, progetto/REGISTRO.md
 Niente migrazioni, niente variabili nuove, niente dipendenze.
+
+
+===== pubblicazione =====
+Registro: sito pubblicato su SiteGround
+
+Le sei pagine con i link a Facebook e Instagram sono online dal commit e8a75c4, identiche a GitHub. Trovato prima di pubblicare: la home online era ferma al commit 33d5850 del 16/7 e il ritocco dell orbita di Gaia (20e093d) non era mai andato online; ora sì.
+
+File: progetto/REGISTRO.md
+Niente migrazioni, niente variabili nuove, niente dipendenze.
