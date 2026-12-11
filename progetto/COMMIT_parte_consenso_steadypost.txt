@@ -10,3 +10,12 @@ Dopo la push: pubblicare su SiteGround metabole.js, blog/iscrivi.php, blog/lib.p
 
 File: metabole.js, blog/iscrivi.php, blog/lib.php, blog/index.php, Metabole_Sito_Presentazione.html, Metabole_Lavora.html, Metabole_Privacy.html, Metabole_Cookie.html, Metabole_Termini.html, Metabole_Cancellazione_Account.html, backend/src/lavori/voci-iniziali.ts, progetto/REGISTRO.md
 Niente migrazioni, niente variabili nuove, niente dipendenze.
+
+
+===== pubblicazione =====
+Registro: banner del consenso e newsletter online
+
+Pubblicato su SiteGround il commit 1fa48ee (metabole.js, blog/iscrivi.php, blog/lib.php, blog/index.php e le sei pagine): salvataggi 201, pagine identiche a GitHub, nessuna richiesta a SteadyPost senza consenso.
+
+File: progetto/REGISTRO.md
+Niente migrazioni, niente variabili nuove, niente dipendenze.
