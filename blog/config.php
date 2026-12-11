@@ -10,7 +10,7 @@
  * La funzione accetta solo chiamate che dichiarano il dominio collegato allo spazio: SP_DOMINIO
  * deve essere lo stesso dominio scritto in SteadyPost, o risponde «Sito non collegato a questo spazio».
  */
-const SP_SPAZIO   = '';
+const SP_SPAZIO   = '704e0472-4a72-4c67-b12c-2b16be4995ff';
 const SP_FUNZIONE = 'https://lyfsriwuqutpsgsydupw.supabase.co/functions/v1/sp-sito';
 const SP_DOMINIO  = 'https://metabole.eu';
 const SP_LINGUA   = 'it';

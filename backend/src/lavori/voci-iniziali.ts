@@ -7731,7 +7731,7 @@ export const VOCI_INIZIALI: Voce[] = [
     categoria: SIMONE,
     ordine: 5,
     nata: '2026-12-11T11:00',
-    titolo: '📰 Blog di metabole.eu da SteadyPost: manca l\'identificativo dello spazio per accenderlo',
+    titolo: '📰 Blog di metabole.eu da SteadyPost: online, aspetta il primo articolo',
     dettaglio:
       'Oggi Metabole_Blog.html ha 4 articoli dimostrativi scritti nell\'HTML; nel backend non c\'è nessuna tabella articoli. '
       + 'Simone (11/12): versione base, gli articoli li gestisce un sistema esterno; «ci arriviamo dopo, al momento opportuno». '
@@ -7742,8 +7742,10 @@ export const VOCI_INIZIALI: Voce[] = [
       + '/blog/ elenco, /blog/<slug> articolo (404 se non c\'è), /blog/sitemap.xml, /blog/ultimo.json per il riquadro della home, '
       + 'img.php che serve le copertine dal nostro dominio. Articoli letti dal server con Origin metabole.eu, cache 10 minuti, '
       + 'timeout 5 secondi, copia di riserva di un giorno. Niente riga sito.js: niente statistiche, niente banner.\n\n'
-      + '⏳ **Manca SP_SPAZIO** in `blog/config.php` (SteadyPost → «Collega il tuo sito», il valore dopo ?s=), con `metabole.eu` '
-      + 'come sito collegato nello spazio. Poi si pubblica la cartella su SiteGround. Si spunta quando /blog/ mostra un articolo vero.',
+      + '✅ **ONLINE (11/12)**: cartella `blog/` pubblicata su SiteGround; SP_SPAZIO impostato (spazio collegato a metabole.eu, '
+      + 'la funzione risponde 200 con zero articoli). /blog/ esce vuoto e in noindex finché in SteadyPost non c\'è un articolo pubblicato.\n\n'
+      + '⏳ **Manca il primo articolo** pubblicato in SteadyPost. Si spunta quando /blog/ mostra un articolo vero e il riquadro '
+      + '«Dal blog» della home lo riprende. La «Verifica» di SteadyPost non passerà: controlla la riga sito.js, che non abbiamo messo.',
   },
 
 ];

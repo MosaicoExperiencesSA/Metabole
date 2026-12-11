@@ -8,3 +8,14 @@ Manca SP_SPAZIO in blog/config.php: senza, il blog esce vuoto. Voce Lavori blog-
 
 File: blog/config.php, blog/lib.php, blog/index.php, blog/img.php, blog/.htaccess, blog/cache/.htaccess, blog/cache/.gitignore, robots.txt, Metabole_Blog.html, Metabole_Sito_Presentazione.html, Metabole_Lavora.html, backend/src/lavori/voci-iniziali.ts, progetto/REGISTRO.md
 Niente migrazioni, niente variabili nuove, niente dipendenze.
+
+
+===== collegamento spazio =====
+Blog: collegato allo spazio SteadyPost di metabole.eu
+
+SP_SPAZIO in blog/config.php: lo spazio SteadyPost di metabole.eu. La funzione risponde con zero articoli: il blog resta vuoto e in noindex finché non si pubblica il primo articolo in SteadyPost, poi si riempie da solo (cache 10 minuti). Registro: il blog è online su SiteGround dal commit 8423259, controlli fatti sul sito vero. Voce Lavori aggiornata: aspetta il primo articolo. Registro: inoltri info@, newsletter@ e noreply@ verso admin@metabole.eu creati su SiteGround.
+
+Dopo la push: ripubblicare blog/config.php su SiteGround.
+
+File: blog/config.php, backend/src/lavori/voci-iniziali.ts, progetto/REGISTRO.md
+Niente migrazioni, niente variabili nuove, niente dipendenze.
