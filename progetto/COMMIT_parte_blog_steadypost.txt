@@ -1,0 +1,10 @@
+Sito: blog da SteadyPost letto dal server
+
+Nuova cartella blog/ (PHP su SiteGround): /blog/ elenco, /blog/<slug> articolo, /blog/sitemap.xml, /blog/ultimo.json per il riquadro della home, img.php per servire le copertine dal nostro dominio. Gli articoli si leggono dal server dalla funzione sp-sito di SteadyPost (Origin metabole.eu), cache 10 minuti, timeout 5 secondi, copia di riserva di un giorno; 404 per gli articoli che non ci sono; testo HTML ripulito, Markdown convertito. blog/.htaccess toglie /blog/<slug> a WordPress.
+
+I link Blog della home e di Lavora portano a /blog/; Metabole_Blog.html diventa un rimando. Il riquadro Dal blog della home mostra l ultimo articolo vero, e resta com era col blog vuoto. robots.txt vero con la sitemap del blog. Niente riga sito.js: niente statistiche, niente banner.
+
+Manca SP_SPAZIO in blog/config.php: senza, il blog esce vuoto. Voce Lavori blog-sito-articoli-esterni aggiornata.
+
+File: blog/config.php, blog/lib.php, blog/index.php, blog/img.php, blog/.htaccess, blog/cache/.htaccess, blog/cache/.gitignore, robots.txt, Metabole_Blog.html, Metabole_Sito_Presentazione.html, Metabole_Lavora.html, backend/src/lavori/voci-iniziali.ts, progetto/REGISTRO.md
+Niente migrazioni, niente variabili nuove, niente dipendenze.

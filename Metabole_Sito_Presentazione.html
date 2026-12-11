@@ -317,7 +317,7 @@ html[dir=rtl] .stats-note,html[dir=rtl] .orbit-cap{text-align:center}
     <a href="#app" data-i18n="nav_app">L'app</a>
     <a href="#percorsi" data-i18n="paths_k">Percorsi</a>
     <a href="#culture" data-i18n="nav_culture">Per ogni cultura</a>
-    <a href="Metabole_Blog.html" data-i18n="nav_blog">Blog</a>
+    <a href="/blog/" data-i18n="nav_blog">Blog</a>
     <a href="Metabole_Lavora.html" data-i18n="nav_work">Lavora con noi</a>
   </div>
   <div class="langsel"><i class="ti ti-world"></i><select id="lang" aria-label="Lingua">
@@ -519,7 +519,7 @@ html[dir=rtl] .stats-note,html[dir=rtl] .orbit-cap{text-align:center}
   <div class="kick" data-i18n="blog_k">Dal blog</div>
   <h2 data-i18n="blog_t">Consigli e storie di benessere</h2>
   <p class="lead" data-i18n="blog_lead">Piccole guide dai nostri professionisti: alimentazione, abitudini e cultura del cibo.</p>
-  <a class="feat-art" href="Metabole_Blog.html" style="margin-top:8px">
+  <a class="feat-art" href="/blog/" style="margin-top:8px">
     <div class="pic"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=80" alt="" onerror="this.onerror=null;this.src='https://picsum.photos/seed/blog1/800/560'" loading="lazy" decoding="async"></div>
     <div class="tx">
       <div class="kick" style="font-size:11px"><span data-i18n="blog_feat">In evidenza</span> · <span data-i18n="blog1k">Alimentazione</span></div>
@@ -562,7 +562,7 @@ html[dir=rtl] .stats-note,html[dir=rtl] .orbit-cap{text-align:center}
 
 <footer><div class="wrap foot">
   <div class="logo" style="font-size:18px">Metabole<span class="ai">AI</span><sup class="reg">®</sup></div>
-  <a href="Metabole_Blog.html">Blog</a>
+  <a href="/blog/">Blog</a>
   <a href="Metabole_Lavora.html" data-i18n="nav_work">Lavora con noi</a>
   <a href="Metabole_Privacy.html" data-i18n="foot_privacy">Informativa privacy</a>
   <a href="Metabole_Termini.html" data-i18n="foot_terms">Termini</a>
@@ -770,5 +770,19 @@ f.addEventListener('submit',function(e){e.preventDefault();
   if(next) next.addEventListener('click',startAuto);
   upd(); startAuto();
 })();
+</script>
+<script>
+/* Riquadro «Dal blog»: l'ultimo articolo vero, letto dal nostro server (/blog/ultimo.json, SteadyPost dietro).
+   Se il blog è vuoto o non risponde il riquadro resta com'era. I data-i18n si tolgono, o il cambio lingua rimetterebbe i testi di prova. */
+(function(){var box=document.querySelector('#blog .feat-art');if(!box||!window.fetch)return;
+fetch('/blog/ultimo.json',{credentials:'omit'}).then(function(r){return r.ok?r.json():null}).then(function(a){
+if(!a||!a.url||!a.titolo)return;
+box.setAttribute('href',a.url);
+var h=box.querySelector('h3'),p=box.querySelector('.tx p'),k=box.querySelector('[data-i18n="blog1k"]'),img=box.querySelector('.pic img');
+if(h){h.removeAttribute('data-i18n');h.textContent=a.titolo}
+if(p){p.removeAttribute('data-i18n');p.textContent=a.estratto||''}
+if(k){k.removeAttribute('data-i18n');if(a.tema){k.textContent=a.tema}else{k.textContent='';if(k.previousSibling)k.previousSibling.textContent=''}}
+if(img){if(a.copertina){img.onerror=null;img.src=a.copertina;img.alt=a.titolo}else{img.parentNode.style.display='none';box.style.gridTemplateColumns='1fr'}}
+}).catch(function(){})})();
 </script>
 </body></html>

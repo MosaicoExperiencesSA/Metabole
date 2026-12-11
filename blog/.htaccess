@@ -1,0 +1,19 @@
+# Blog di metabole.eu (SteadyPost). Queste regole prendono il posto di quelle di WordPress
+# nella radice: senza, /blog/<slug> finirebbe a /index.php di WordPress.
+DirectoryIndex index.php
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /blog/
+RewriteRule ^sitemap\.xml$ index.php?sitemap=1 [L]
+RewriteRule ^ultimo\.json$ index.php?ultimo=1 [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([^/]+)/?$ index.php?slug=$1 [L,QSA]
+</IfModule>
+
+# I file di servizio non si aprono dal browser.
+<FilesMatch "^(config|lib)\.php$">
+Require all denied
+</FilesMatch>

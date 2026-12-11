@@ -7728,16 +7728,22 @@ export const VOCI_INIZIALI: Voce[] = [
   {
     chiave: 'blog-sito-articoli-esterni',
     fatta: false,
-    categoria: CODICE,
+    categoria: SIMONE,
     ordine: 5,
     nata: '2026-12-11T11:00',
-    titolo: '📰 Attivare il blog di metabole.eu con gli articoli che arrivano da un sistema esterno',
+    titolo: '📰 Blog di metabole.eu da SteadyPost: manca l\'identificativo dello spazio per accenderlo',
     dettaglio:
       'Oggi Metabole_Blog.html ha 4 articoli dimostrativi scritti nell\'HTML; nel backend non c\'è nessuna tabella articoli. '
       + 'Simone (11/12): versione base, gli articoli li gestisce un sistema esterno; «ci arriviamo dopo, al momento opportuno». '
       + 'Da decidere quando si riapre: quale sistema, e se manda lui gli articoli a un nostro endpoint (tabella Article, '
       + 'migrazione, pagina Blog nel backoffice con la sua chiave di permesso) o se il sito li legge dal suo feed/API '
-      + '(solo Metabole_Blog.html, niente backend). Riferimento: Metabole_Comunicazione_Blog_Agente.md.',
+      + '(solo Metabole_Blog.html, niente backend). Riferimento: Metabole_Comunicazione_Blog_Agente.md.\n\n'
+      + '✅ **CODICE FATTO (11/12)**: il sistema esterno è SteadyPost. Cartella `blog/` (PHP su SiteGround): '
+      + '/blog/ elenco, /blog/<slug> articolo (404 se non c\'è), /blog/sitemap.xml, /blog/ultimo.json per il riquadro della home, '
+      + 'img.php che serve le copertine dal nostro dominio. Articoli letti dal server con Origin metabole.eu, cache 10 minuti, '
+      + 'timeout 5 secondi, copia di riserva di un giorno. Niente riga sito.js: niente statistiche, niente banner.\n\n'
+      + '⏳ **Manca SP_SPAZIO** in `blog/config.php` (SteadyPost → «Collega il tuo sito», il valore dopo ?s=), con `metabole.eu` '
+      + 'come sito collegato nello spazio. Poi si pubblica la cartella su SiteGround. Si spunta quando /blog/ mostra un articolo vero.',
   },
 
 ];
